@@ -1,0 +1,149 @@
+/* Color variables */
+:root {
+  --bg-color: #121427;
+  --text-color: #ffffff;
+  --accent: #4c8bf5;
+  --card-bg: #1e213a;
+  --border: #333;
+}
+
+/* Light mode colors */
+body.light-mode {
+  --bg-color: #f2f2f2;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --border: #ccc;
+}
+
+/* Global styles */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s ease;
+}
+
+/* Toggle */
+.theme-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+}
+
+.toggle-btn {
+  width: 50px;
+  height: 26px;
+  background: #888;
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+}
+
+.toggle-dot {
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s;
+}
+
+.toggle-btn.active {
+  background: var(--accent);
+}
+
+.toggle-btn.active .toggle-dot {
+  transform: translateX(24px);
+}
+
+/* Intro */
+.intro-section {
+  text-align: center;
+  padding: 5rem 1rem 2rem;
+}
+
+.intro-section span {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 2.5rem;
+}
+
+/* Sections */
+section {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+h2 {
+  color: var(--accent);
+}
+
+/* Skills */
+.skills-wrapper {
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.skills-row {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: move 25s linear infinite;
+}
+
+.skills-row span {
+  background: var(--card-bg);
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Animation */
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Projects */
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.project {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  transition: transform 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact-links a {
+  margin: 0 0.8rem;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.contact-links a:hover {
+  color: var(--accent);
+}
